@@ -1,0 +1,583 @@
+@use "variables"; // 경로는 상대경로 또는 alias
+@use "mixins" as *;
+
+.container {
+  max-width: 190rem;
+  width: 100%;
+  margin: 0 auto;
+  @media (max-width: 1520px) {
+    max-width: 100%;
+    padding: 0 3rem;
+  }
+}
+.mt-10 {
+  margin-top: 1rem !important;
+}
+.mt-20 {
+  margin-top: 2rem !important;
+}
+.mt-30 {
+  margin-top: 3rem !important;
+}
+.mt-40 {
+  margin-top: 4rem !important;
+}
+
+.mb-10 {
+  margin-bottom: 1rem !important;
+}
+.mb-20 {
+  margin-bottom: 2rem !important;
+}
+.mb-30 {
+  margin-bottom: 3rem !important;
+}
+.mb-40 {
+  margin-bottom: 4rem !important;
+}
+
+.ml-10 {
+  margin-left: 1rem !important;
+}
+.ml-20 {
+  margin-left: 2rem !important;
+}
+.ml-30 {
+  margin-left: 3rem !important;
+}
+.ml-40 {
+  margin-left: 4rem !important;
+}
+
+.mr-10 {
+  margin-right: 1rem !important;
+}
+.mr-20 {
+  margin-right: 2rem !important;
+}
+.mr-30 {
+  margin-right: 3rem !important;
+}
+.mr-40 {
+  margin-right: 4rem !important;
+}
+
+.wid-50 {
+  width: 49% !important;
+}
+
+.w-auto {
+  width: auto !important;
+}
+.bold {
+  font-weight: 600 !important;
+}
+
+.flex-center {
+  @include flex-center;
+}
+.flex-space {
+  @include flex-spaceBtw;
+}
+.flex-space-center {
+  @include flex-spaceBtwCenter;
+}
+.flex-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.card-tit {
+  color: #222;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: normal;
+}
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.title {
+  font-size: 2.6rem;
+  color: #222;
+}
+.b-tit {
+  color: #444;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+.s-tit {
+  color: #636363;
+  font-size: 2rem;
+  font-weight: 400;
+}
+.img-box {
+  img {
+    width: 100%;
+  }
+}
+
+.ta-right {
+  text-align: right;
+}
+.ta-center {
+  text-align: center;
+}
+.btn-top-right {
+  position: absolute;
+  right: 3rem;
+  top: 2.5rem;
+}
+.col {
+  color: variables.$primary-color !important;
+}
+.danger {
+  color: variables.$red-color !important;
+}
+.select {
+  background: #fff;
+  border-radius: variables.$btn-border-radius;
+  border: 2px solid #ddd;
+  color: #2e2e2e;
+  height: 6rem;
+  line-height: 5.6rem;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #555;
+  padding: 0 2rem;
+}
+.tit {
+  color: #333;
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+.desc {
+  color: #595959;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+.value {
+  color: #272727;
+  font-size: 3.2rem;
+  font-weight: 700;
+}
+.val {
+  color: #333;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+.unit {
+  color: #595959;
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+.progress-bar {
+  height: 1rem;
+  border-radius: 18px;
+  background: #eee;
+  .bar {
+    width: 70%;
+    background: variables.$primary-color;
+    height: 1rem;
+    border-radius: 18px;
+  }
+}
+.health-box {
+  width: 48%;
+  gap: 1rem;
+  li {
+    cursor: pointer;
+    position: relative;
+    border: variables.$border;
+    border-radius: variables.$cd-border-radius;
+    padding: 2.4rem;
+    width: 48%;
+    &.active {
+      border: 2px solid #1380d973;
+      box-shadow: 0 2px 12px 2px rgba(26, 152, 255, 0.4);
+    }
+    .tit {
+      margin-bottom: 1.6rem;
+    }
+    .badge {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+    }
+    .val {
+      color: #333;
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+  }
+}
+.graph-box {
+  width: 50%;
+  .tab-box {
+    margin: 1rem 0 1.5rem;
+  }
+}
+
+.box-inner {
+  background: linear-gradient(91deg, #ffffff, rgb(255 255 255 / 26%));
+  padding: 2.8rem;
+  border: variables.$border;
+  border-radius: variables.$cd-border-radius;
+  &.shd {
+    border: none;
+    background: #fff;
+    box-shadow: 0 2px 6px 1px rgba(0, 0, 0, 0.1);
+  }
+  dl {
+    dd {
+      margin-bottom: 2rem;
+      i {
+        margin-right: 1.6rem;
+      }
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  &-lists {
+    padding-top: 1.5rem;
+    margin-top: 1.6rem;
+    border-top: variables.$border;
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.6rem;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      .desc {
+      }
+    }
+  }
+}
+.alert-bn {
+  padding: 2.5rem;
+  border-radius: variables.$cd-border-radius;
+  border: 2px solid rgba(232, 18, 18, 0.3);
+  background: rgba(226, 16, 16, 0.06);
+  color: #e00d05;
+  font-size: 2.3rem;
+  font-weight: 600;
+  i {
+    font-size: 2.5rem;
+    margin-right: 0.5rem;
+  }
+}
+
+.btn-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  button {
+    width: 100%;
+  }
+  &-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    justify-content: flex-end;
+  }
+}
+
+.card-box {
+  .box-inner {
+    width: 32%;
+    position: relative;
+
+    .plus {
+      width: 4.8rem;
+      height: 4.8rem;
+      border-radius: 50%;
+      border: 2px solid variables.$primary-color;
+      @include flex-center;
+      font-size: 2.4rem;
+      color: variables.$primary-color;
+    }
+    .badge {
+      position: absolute;
+      right: 3rem;
+      top: 3rem;
+    }
+    .icon {
+      margin-bottom: 3.8rem;
+      display: inline-block;
+      color: variables.$primary-color;
+      font-size: 3.5rem;
+    }
+    .b-tit {
+    }
+
+    .menu {
+      min-height: 6rem;
+      margin-bottom: 1rem;
+    }
+    &.smart {
+      position: relative;
+      text-align: center;
+      padding-bottom: 7rem;
+      .toggle {
+        position: absolute;
+        bottom: 2rem;
+        @include left-center;
+      }
+      .tit {
+      }
+
+      .img {
+        margin-bottom: 2rem;
+        height: 11rem;
+        img {
+          height: 100%;
+          width: auto;
+        }
+      }
+      .mic {
+        position: absolute;
+        bottom: 2rem;
+        margin: 0 auto;
+        width: 5.6rem;
+        background: variables.$primary-color;
+        height: 5.6rem;
+        border-radius: 50%;
+        line-height: 5.6rem;
+        text-align: center;
+        font-size: 2rem;
+        color: #fff;
+        @include left-center;
+      }
+      .open {
+        @include left-center;
+        position: absolute;
+        bottom: 2rem;
+        color: #fff;
+        width: 80%;
+        margin: 3rem auto 0;
+        font-size: 2rem;
+        background: variables.$primary-color;
+        height: 5.6rem;
+        border-radius: variables.$btn-border-radius;
+        line-height: 5.6rem;
+        font-weight: 500;
+        text-align: center;
+      }
+    }
+  }
+}
+.select-box {
+  width: 70%;
+  .select {
+    width: 45%;
+    margin-right: 1.4rem;
+  }
+}
+
+.door {
+  .toggle {
+    position: absolute;
+    right: 3rem;
+    top: 3rem;
+  }
+  .title {
+    margin: 3rem 0 1rem;
+  }
+}
+
+.reserve-lists {
+  &.popup {
+    dd {
+      margin-bottom: 3rem;
+    }
+  }
+  dd {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    button {
+    }
+    .tit {
+      position: absolute;
+      right: 0;
+      @include top-center;
+    }
+  }
+}
+
+.ico-box {
+  border-radius: 0.8rem;
+  display: inline-block;
+  width: 6rem;
+  height: 6rem;
+  background: #3563a91c;
+  color: #3563a9;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ico-item-lists {
+  li {
+    cursor: pointer;
+    position: relative;
+    border-bottom: variables.$border;
+    padding: 2.5rem 0;
+    padding-left: 8rem;
+    &:last-child {
+      margin-bottom: 0;
+    }
+    .ico-box {
+      position: absolute;
+      left: 0;
+      @include top-center;
+    }
+    .b-tit {
+      margin-bottom: 1.25rem;
+    }
+  }
+}
+
+.notice-box {
+  .notice {
+    width: 49%;
+  }
+  .write {
+    li {
+      cursor: pointer;
+      position: relative;
+      padding: 2rem 0;
+      border-bottom: variables.$border;
+      .writer {
+        font-size: 2.2rem;
+        color: #777;
+        position: absolute;
+        right: 0;
+        top: 2rem;
+      }
+      .rank {
+        display: inline-block;
+        height: 4.2rem;
+        border-radius: 4rem;
+        padding: 0 2rem;
+        line-height: 4.2rem;
+        background: variables.$primary-color;
+        color: #fff;
+        font-size: 2.2rem;
+        font-weight: 600;
+      }
+      .type {
+        margin-left: 2rem;
+        height: 4.2rem;
+        border-radius: 4rem;
+        display: inline-block;
+        font-size: 2.2rem;
+        line-height: 4.2rem;
+        font-weight: 500;
+        padding: 0 2rem;
+        background: #eee;
+        color: #555;
+      }
+      .b-tit {
+        margin: 2rem 0 1.2rem;
+      }
+    }
+  }
+}
+.program-lists {
+  margin-top: 2rem;
+  li {
+    border-radius: variables.$cd-border-radius;
+    cursor: pointer;
+    border: 3px solid #d7d7d7;
+    background: rgba(255, 255, 255, 0.9);
+    width: 32%;
+    text-align: center;
+    padding: 1.8rem;
+
+    .img {
+      margin-bottom: 1.5rem;
+      img {
+        width: 100%;
+        border-radius: 1.2rem;
+      }
+    }
+    &.active {
+      border: 3px solid #1380d973;
+      box-shadow: 0 2px 12px 2px rgba(26, 152, 255, 0.4);
+      background: rgba(226, 239, 255, 0.6);
+    }
+    .b-tit {
+      margin: 1rem 0 0.8rem;
+    }
+  }
+}
+
+.daily {
+  margin-top: 2rem;
+  .btn-box {
+    width: 30%;
+  }
+}
+
+.control {
+  .box-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+.meal {
+  .box-inner {
+    cursor: pointer;
+    .menu {
+      min-height: auto;
+    }
+    &.active {
+      border: 2px solid rgba(19, 128, 217, 0.4509803922);
+      box-shadow: 0 2px 12px 2px rgba(26, 152, 255, 0.4);
+      background: rgba(226, 239, 255, 0.6);
+    }
+  }
+}
+.daily-remind {
+  button {
+    width: 30%;
+  }
+}
+.robot-box {
+  margin-top: 4rem;
+  display: flex;
+  .map {
+    position: relative;
+    .full {
+      width: auto;
+      position: absolute;
+      right: 2rem;
+      bottom: 2rem;
+      font-size: 3rem;
+      color: #444;
+    }
+    width: 90%;
+    img {
+      width: 100%;
+    }
+  }
+  .box-inner {
+    width: 40%;
+  }
+  button {
+    margin-top: 2rem;
+    width: 100%;
+  }
+  select {
+    margin-bottom: 1.4rem;
+    width: 100%;
+  }
+}
